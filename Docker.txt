@@ -1,0 +1,222 @@
+docker commands:
+docker -v
+
+Docker installation:
+sudo apt update -y
+sudo apt install docker.io -y
+sudo usermod -aG docker ubuntu
+
+Docker hub login:
+docker login -u <user.name>
+docker system prune
+docker system df
+docker image prune
+docker network prune
+docker volume prune
+docker container prune
+
+Docker container commands:
+
+docker ps
+docker create --name <container-name> <image-name>:<tag>
+docker start <container-name>
+docker run -d -p <hostport>:<container-port> --name <name-of-container> <image-name>:<tag>
+docker ps -aq
+docker rm -f $(docker ps -aq)
+docker ps -q --filter "status=exited"
+docker pause <container name>
+docker unpause $(docker ps -aq --filter "status=paused")
+docker rename <containername> <new-container-name>
+docker stop container-name
+docker start container-name
+docker logs <container-name>
+
+docker exec -it <container-name> /bin/bash
+docker exec -it <container-id> /bin/bash 
+
+docker stop <container-name>
+docker kill <container-name>
+
+docker stop will send SIGTERM first and then SIGKILL, It will kill the process with grace period.
+
+Whereas docker kill will send SIGKILL call, It will kill the process without grace period.
+
+
+docker stats <container-name>
+
+docker run -d -p 8080:8080 --memory="512m" --name tomcat1 tomcat:latest
+
+docker cp <filenane> or < file-location>  <container-name>:<destination directory>
+
+docker cp pom.xml tom-1:/usr/local/tomcat/
+
+
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' tom1
+
+
+
+Docker Image commands:
+
+docker images
+docker pull <image-name>:<tag>
+docker images -aq
+docker rmi $(docker images -aq
+docker rmi -f <image>:<tag> ---> this will create dangling images if container is running
+docker images --filter "dangling=true"
+docker image prune
+docker push <repo-name>/<image-name>:<tag>
+docker tag <reponame>/<imagename>:<tag-name>
+docker tag damo0411/tomcat:1.0.0
+docker history tomcat:latest
+docker inspect <image-name>:<tag>
+docker build -t <repo-name>/<image-name>:<tag> . --> this can be run only on current directory where docker file is present, "." is build context
+
+
+docker save -o <filename>.tar tomcat:latest
+docker load -i filename.tar
+
+docker save -o ims-image.tar ims:1.0.0
+docker load -i ims-image.tar 
+
+
+Docker Network:
+
+docker network ls
+docker network create -d bridge jio-network
+docker network rm jio-network
+docker connect network jio-network
+docker disconnect network jio-network
+docker network prune
+docker network inspect jio-network
+
+Docker Volumes:
+
+docker volume ls
+docker volume create -d local jio-volume
+docker volume rm jio-volume
+docker volume prune
+docker volume inspect jio-volume
+
+
+docker run -d --name mongo --volume jiovolume:/data/db --network jionetwork -e MONGO_INITDB_ROOT_USERNAME=mongodb -e MONGO_INITDB_ROOT_PASSWORD=Mongo@123 mongo:latest
+
+
+Docker Image Instructions:
+
+FROM
+
+From is instruction used to add base image to docker file
+This is starting point of docker file
+there can be multiple from instructions in a docker file
+
+
+LABEL
+
+To add metadata as key value pairs
+
+LABEL mail="dd@gmail.com"
+
+COPY 
+
+1. Copies any files or directorys from host machine to image, whereas source path is relative to build context and destination is path in image
+
+COPY /home/ubuntu/target/maven-web-application.war /usr/local/tomcat/webapps/maven-web-application.war
+
+ADD
+
+1. ADD works similar to copy, but advantage of using ADD handles remote files extraction and extracting tar archives
+
+
+ADD app-req.tar /opt/
+ADD https://github.com/repo123/ /apps/
+
+
+RUN
+
+1. Run is used to excute commands while creating image. ********************
+2. Run can be used in shell & executable forms
+3. Run is used to execute scripts while creating image
+4. This is instrcution will be executed based on base image
+
+RUN apt-get update && apt-get install -y github
+
+RUN ["/bin/bash";"setup.sh"]
+
+RUN ["apt-get";"install";"-y";"nginx"]
+
+It is recommed to use shell form for RUN so that muliple instructions can be added also we can replace variables easily
+
+
+
+CMD
+
+1. CMD is used to execute commands or scripts while creating containers
+2. Arguments or variable passed to CMD can be altered during container creation
+3. CMD command can be used in shell and executable forms
+4. CMD will be executed based on base image
+5. CMD can be passed as input for entry points
+6. If there are multiple CMD instructions the latest will be executed rest all are ignored
+
+CMD ["java", "-jar", "abc.jar"]
+
+ENTRYPOINT
+
+1. Entry point is similar to run used during creation of container but it cant be over ridden.
+2. If there are multiple entry points the latest one will be executed rest will be ignored
+3. We can use shell and exceutable form for this command
+
+CMD ["start"]
+ENTRYPOINT ["sh", "catalina.sh"]
+
+
+
+diff between shell & executable form
+
+For shell there will be parent & child process will be created. if we kill parent process the child process will not be killed
+
+["java", "-jar", "abc.jar"]
+
+this will be exceuted as /bin/sh -c       java -jar abc.jar
+						[Parent process]  [child process]
+but in executbale form it will be directly excuted which reduces load on system and image
+
+ARG
+
+1.ARG is used to define arguments for other docker instructions
+2. ARG is only docker instruction which can be preceeded to FROM
+3.ARG can be manipulated during building of image
+4. ARG can be used only during image creation , it is not available for containers after building image
+
+ARG Tag
+FROM debian:$Tag 
+
+ENV
+
+ENV is used to set environmental variable for image and container
+ENV CATALINE_HOME /usr/local/tomcat
+
+WORKDIR
+
+1.we can set workdir for image & container
+2. All instructions preceeding work dir will be executed in work dir only
+3. It is like running commands after doing cd to particular directory
+
+WORKDIR /usr/local/tomcat
+
+
+USER
+
+used to set user for container or image
+
+USER tomcat
+
+this will avoid using root user for image or container
+
+EXPOSE
+
+expose indicates which port should be opened/exposed on container
+
+
+
+
+

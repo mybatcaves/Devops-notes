@@ -1,0 +1,133 @@
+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
+
+working area --> staging area --> local repo --> remote repo
+
+git -v --> shows installed git version
+git init --> initializes an git directory fo current folder
+git status --> to check status
+git log --> display logs of commits
+git log --pretty="" --name-only <commit-id> --> display only names of file
+
+git add . ////// git add * --> will move file from working area to staging area
+
+git commit -m "commit message" --> moves file from staging area to local repo
+git commit -am "commit message" --> automatically stages all modified & tracked files 
+
+git remote -v --> list all remote repos
+
+git config --list --> shows settings from local+global+system users
+
+git config --global user.name <username>
+git config --global user.email <useremail id>
+
+git remote <shortname for repo> <remote repo url> ---> sets remote repo connection
+
+git push <shortname of repo> <branch name> --> pushes files from local repo to remote repo
+
+how we can reset from staging area to working area of file?
+
+git reset <filename>
+
+git reset * --> reset all files
+git reset . --> reset all files including hidden files 
+
+how we can revert from bad commit from local repo of file?
+
+git revert <commit id>
+
+if we revert for new file, new file will be deleted
+if we revert for modified file last made changes will be deleted
+
+how to delete file using git?
+
+git clean -n [dry run]
+git clean -f [deletes untracked file]
+
+what is use of .gitignore?
+if filename is mentioned on .gitignore then file will be ignored
+
+git add * --> all files will be added to staging except hidden file
+
+git add . --> all files including hidden file will be added
+
+
+
+how to create a branch?
+git branch bugfix --> creates a new branch
+git branch --> provides list of branch in local repo
+git branch -r --> provides list of branch in remote repo
+git branch -d <branch name> --> deletes a branch
+git branch -m <branch current name> <branch next name>
+git branch -m bugfix featurefix
+
+git checkout bugfix --> switches to new branch
+git switch bugfix --> Git version 2.23+ switches to new branch with creation of new branch
+
+git checkout -b dev-branch --> switches along with creation of new branch
+git switch -c dev-branch-2 --> Git version 2.23+ switches to new branch with creation of new branch 
+
+git diff main dev-branch
+
+Note: If we are working on any branch always commit before switching
+
+git merge dev-branch [merges dev-branch with main branch] --> this happen only in CLI
+
+git push branch-name-1 branch-name-2 
+
+git push <remote-repo> --all --> this will push all commited changes from all branches
+
+git checkout -b stg jio/stg --> -b stg --> create a branch ; jio/stg --> sets track to the remote branch.
+
+How to tag a repo in git
+
+git tag --> list all tags
+git tag cmsversion-1.0.0 --> to tag particular repo
+git push <shortname of repo> --tags --> pushes all tags
+git push <shortnamae of repo> <tag-name> --> pushes a particular tag for repo
+git tag -d <tagname> --> deletes particular tag
+
+git push <shortname> <branch name> --force
+
+how to stash in git
+
+major operation of stash are list save apply drop pop clean
+
+git stash --> hides temporary file
+git stash list --> display list of stashes note: stash@{0} will be recent, stash@{1} will be older and it goes on
+git stash save  "pvc creations for cms 05-12-2026, 04:39 PM" --> this will save stash at stash id stash@{0}
+git stash apply stash@{0} --> after applying stash working tree will become clean to modified now we can work with our files
+git stash drop stash@{1} --> deletes stash saved at stash@{1}
+git stash clear --> clean stash history
+git stash pop stash@{0} --> apply stash and deletes it
+
+
+stah operation can be done to modified files alone. it cant be applied to new files
+
+
+git restore file-name --> restore changes to original state of file applicable only when file is not commited
+
+
+git merging strategies 
+
+We have three major branching methods
+
+1. fast forward merging --> In FFM the source branch can have multiple commits all will be merged with target branch as long as target branch doesnt have any new commit after branching off
+2. ORT obselently recursive twin/ recursive merging /three way merge --> source branch as few commit where as target branch as other set of commits when we try to merge git cannot fast forward instead 
+it will create a new commit and merges them
+3.cherry pick --> merge a particular commit with master branch
+
+
+git cherry-pick <commit id> 
+
+
+git pull & git fetch
+git fetch will bring remote repo to local repo then you need to merge to master branch to get files in working area
+git pull will bring file directly from remote repo to working area
+
+git fetch origin master
+git merge origin/master
+
+git pull origin master
+
+git clone <repo-url> --> this will clone remote repo of other public accounts to ur own local working area
+

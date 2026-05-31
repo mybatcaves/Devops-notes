@@ -1,0 +1,227 @@
+Linux Commands:
+cd
+cd - {to last location}
+mkdir -p /path/with/name
+grep -iC 5 filename
+grep -iB 5 filename
+grep -iA 5 filename
+grep -iRl "pattern" /path/to/filename
+grep -iE "pattern1|pattern2" filename
+uptime
+who
+which
+mv sourcefile destinationfile
+cp sourcefile destinationfile
+tar -czvf filename.tar.gz filename
+tar -xvzf filename.tar.gz 
+top -h
+ps -ef
+kill -1 <pid> --> restart
+kill -2 <PID> --> interuptting process
+kill -15 <PID> --> graceful shutdown
+kill -9 <PID> --> forceful killing
+kill -l --> list of signals
+systemctl status/stop/start <servicename>
+systemctl list-unit-files
+journalctl 
+journalctl -f 
+journalctl -r <display output as reverse>
+journalctl -k -b <kernel and boot logs>
+journalctl --since "2026-02-01 10:00" --until "2026-02-01 12:00"
+journalctl --since today --until now
+journalctl --since yesterday --until today
+journalctl -u nginx -f "Follow logs for a specific service"
+dmesg -T
+dmidecode
+df -hPT
+du -sh *
+head -20 filename
+tail -20 filename
+tail -f filename
+date
+timedatectl
+scp -rp root@ip:/path/of/filename /tmp 
+sort -rh
+diff filename1 filename2
+find / -name <filename>
+find / -type f empty  {search for empty file}
+find / -type d empty {search for empty directory}
+find / +mtime 1
+find / -mtime 1
+rm -rf <filename>
+rmdir <director name>
+vi filename
+	dd to delete line in vi
+	x to delete a character
+	r to replace a character
+	u to undo
+	se -nu to set number
+	se -nonu to unset number
+	ctrl+/<pattern> and press n to get next occurrance of pattern
+	i to insert
+	wq! to save and force quit
+	0 to move start of line
+	$ to move end of line
+vim -r <swap file > --> this will recover file which swap/paused
+ip a 
+ip r
+ethtool -S <interface-name>
+cat /proc/meminfo
+cat /proc/cpuinfo
+free -th
+history 
+history -d <id>
+chmod 777 <filename>
+r = 4, w=2, x=1
+chmod rwx+ugo filename
+chown root:root filename
+chgrp root:ec2-user filename
+uname -r <kernel info>
+uname -m <arch>
+uname -a <kernel name Node hostname>
+cat /etc/os-release
+umask 0222
+ln -s <filename>  --> creates soft link
+ln <filename> --> create hard link
+sed 's/name1/name2/g' filename
+ps -aux
+cat -n filename |tr [a-z] [A-Z] 
+tree
+sudo yum install <packagename> -y
+sudo dnf install <packagename> -y
+sudo apt install <package name> -y
+rpm -qa
+passwd
+chage user-name-to change password
+usermod -aG group-name user-name
+zip -r csk.zip csk
+gunzip csk.zip
+unzip csk.zip
+hostname 
+watch
+screen -S <name>
+tmux new -s <sessioname>
+tmux attach -t <sessionname>
+tmux ls
+tmux kill-session -t <sessionname>
+tmux kill-server --> kills all sessions
+sudo useradd kkfunda
+lscpu --> gives you a complete overview of CPU architecture, including cores, threads, sockets, and features. 
+clear
+iostat 1 --> displays statics to disks every 1 second
+ip route | column -t --> displays route in column formats
+reboot
+shutdown
+halt --> similar to clicking power off button, all running process will be treminanted in an instance
+init 0-6
+init 0 --> halt
+init 1 --> single user mode
+init 2 --> multiuser without networking
+init 3 --> multiuse with networking
+init 4 --> user defined or undefined
+init 5 --> multi user with networking & gui
+init 6 --> reboot
+
+who -r --> to check run level of init whether its in init 5 ot init 3
+
+hostnamectl - set-hostname mybadcomputer
+cat /etc/hostname
+
+curl -kv https://www.google.com
+curl -O https://www.awsvpn/download.com ---> this to download a file or package
+
+wget <package link> 
+
+New commands
+at ---> command to schedule a job only once
+at 5:54 PM [press enter]
+systemctl restart httpd.service [enter command]
+ctrl+d [To exit]
+
+atq --> to check list of entry in at tab
+atd --> this is deamon service
+systemctl status atd
+atrm <entry number / ID from atd> --> this will remove entry
+
+Other possible formats
+
+at 5:54 AM
+at 6:56 PM 103126 --> Oct 31st 2026
+at now +5 hours
+at 4 PM + 6 days
+at 10 PM next month
+at 11 AM Sun
+
+
+fg --> to run process in foreground
+bg --> to run a process in background
+jobs --> Lists jobs which are active or stopped in background
+nohup ./myscript.sh > myscript.log 2>/dev/null & ---> logs output to file discords the errors
+nohup ./mysciprt.sh > myscript.log 2>&1 & --> both stderr and stdout is saved.
+
+nice -n <number from -20 to 19> sleep 10
+nice -n 5 sleep 20
+
+renice <priority> -p <pid>
+renice 10 -p 5675
+renice 5 -u <username> --> Adjusts niceness of all processes owned by user
+renice -2 -g <group id> --> sets nicess as -2 for group
+
+###################################################################################################################
+ss -tunlp [Together, this shows all listening TCP and UDP ports with their associated processes, in numeric form.]
+-t → Show TCP sockets
+
+-u → Show UDP sockets
+
+-n → Show numerical addresses/ports (don’t resolve names)
+
+-l → Show only listening sockets
+
+-p → Show the process using the socket
+
+Netid State   Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+tcp   LISTEN  0      128    0.0.0.0:22         0.0.0.0:*         users:(("sshd",pid=1234,fd=3))
+udp   LISTEN  0      0      0.0.0.0:68         0.0.0.0:*         users:(("dhclient",pid=5678,fd=6))
+
+This tells you:
+
+Which ports are open (22, 68 in the example).
+
+Which protocol (tcp, udp).
+
+Which process is bound (sshd, dhclient).
+
+The PID and file descriptor.
+###################################################################################################################
+
+/etc/resolve.conf
+/etc/sysconfig/network
+/etc/sysconfig/network-scripts
+/etc/hostname
+
+
+ping
+ifconfig
+ip a
+ifup <interface name>
+ifdown <interface name>
+tcpdump -i <interfacename>
+netstat -rnv
+
+xfs_repair /dev/sdb1
+
+Create new partition:
+
+fdisk /dev/sdb
+we should give p & w to create primary partition and save its
+mkfs.xfs /dev/sdb1 --> this create xfs filesystem for sdb
+mkdir /data
+mount /dev/sdb1  /data
+vi /etc/fstab
+/dev/sdb1	/data	xfs 	defaults	0	0
+
+
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/githubkeys
+
+ssh-keygen -t rsa -f <path to file>
